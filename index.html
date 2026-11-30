@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>우리반 클릭</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #929090;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 55px;
+    margin-top: 45px;
+}
+
+#count {
+    font-size: 65px;
+    color: yellow;
+    margin: 20px;
+    display: none;
+}
+
+#coins {
+    font-size: 60px;
+    color: gold;
+}
+
+#clickImage {
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.1s;
+    user-select: none;
+}
+
+#clickImage:hover {
+    transform: scale(1.08);
+}
+
+#clickImage:active {
+    transform: scale(0.9);
+}
+
+#shopButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    font-size: 22px;
+    border: none;
+    border-radius: 12px;
+    background: gold;
+    cursor: pointer;
+}
+
+#shop {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #a8a4a4;
+    border: 3px solid gold;
+    border-radius: 20px;
+    padding: 20px;
+    z-index: 10;
+}
+
+.product {
+    background: #505050;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.product img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.product button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: gold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#closeShop {
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>우리반 클릭</h1>
+
+<button id="shopButton" onclick="openShop()">상점</button>
+
+<p id="count">0</p>
+<p id="coins">코인: 0</p>
+
+<img id="clickImage" src="초록 줄무늬 추상 인물 초상화.png" onclick="clickCount()">
+
+<div id="shop">
+    <h2>이미지 상점</h2>
+
+    <div id="products"></div>
+
+    <button id="closeShop" onclick="closeShop()">상점 나가기</button>
+</div>
+
+<script>
+let count = 0;
+let coins = 0;
+
+let currentImage = "초록 줄무늬 추상 인물 초상화.png";
+
+let items = [
+    {
+        name: "오이세인",
+        image: "초록 줄무늬 추상 인물 초상화.png",
+        price: 0,
+        owned: true
+    },
+    {
+        name: "구이세인",
+        image: "화려한 낙서풍 초상화.png",
+        price: 50,
+        owned: false
+    },
+    {
+        name: "노상석",
+        image: "IMG_20261119_132314.jpg",
+        price: 100,
+        owned: false
+    },
+    {
+        name: "원더재빈",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzVM9qaNqvmJfotUY-_AZb4CiZdnhP21QwJNtFWT4Fig&s=10",
+        price: 200,
+        owned: false
+    },
+    {
+        name: "할머",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJSsRlerbqnL2qTUqt53z9UKd42ZjVUEotYRb_KJ1PEw&s",
+        price: 500,
+        owned: false
+    }
+];
+
+function clickCount() {
+    count++;
+    coins++;
+
+    document.getElementById("count").textContent = count;
+    document.getElementById("coins").textContent = "코인: " + coins;
+}
+
+function openShop() {
+    document.getElementById("shop").style.display = "block";
+    showProducts();
+}
+
+function closeShop() {
+    document.getElementById("shop").style.display = "none";
+}
+
+function showProducts() {
+    let products = document.getElementById("products");
+    products.innerHTML = "";
+
+    items.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "product";
+
+        div.innerHTML = `
+            <h3>${item.name}</h3>
+            <img src="${item.image}">
+            <p>가격: ${item.price} 코인</p>
+            <button onclick="buyItem(${index})">
+                ${item.owned ? "장착" : "구매"}
+            </button>
+        `;
+
+        products.appendChild(div);
+    });
+}
+
+function buyItem(index) {
+    let item = items[index];
+
+    if (!item.owned) {
+        if (coins < item.price) {
+            alert("코인부족 이 거지 새끼");
+            return;
+        }
+
+        coins -= item.price;
+        item.owned = true;
+    }
+
+    currentImage = item.image;
+    document.getElementById("clickImage").src = currentImage;
+
+    document.getElementById("coins").textContent = "코인: " + coins;
+
+    showProducts();
+}
+</script>
+
+</body>
+</html>
